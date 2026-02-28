@@ -1,16 +1,23 @@
 public class CostePersonal {
+
     static float costeDelPersonal(Trabajador[] trabajadores) {
-        float costeFinal = 0;
-        Trabajador trabajador;
+        float costeTotal = 0;
+
         for (int i = 0; i < trabajadores.length; i++) {
-            trabajador = trabajadores[i];
-            if (trabajador.getTipoTrabajador() == Trabajador.DIRECTOR
-                    || trabajador.getTipoTrabajador() == Trabajador.SUBDIRECTOR) {
-                costeFinal += trabajador.getNomina();
-            } else {
-                costeFinal += trabajador.getNomina() + (trabajador.getHorasExtras() * 20);
-            }
+            Trabajador trabajador = trabajadores[i];
+            costeTotal += calcularCosteTrabajador(trabajador);
         }
-        return costeFinal;
+
+        return costeTotal;
+    }
+
+    // Método extraído para sustituir el bloque de cálculo dentro del bucle
+    private static float calcularCosteTrabajador(Trabajador trabajador) {
+        if (trabajador.getTipoTrabajador() == Trabajador.DIRECTOR
+                || trabajador.getTipoTrabajador() == Trabajador.SUBDIRECTOR) {
+            return trabajador.getNomina();
+        } else {
+            return trabajador.getNomina() + (trabajador.getHorasExtras() * 20);
+        }
     }
 }
